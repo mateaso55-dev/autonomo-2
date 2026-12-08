@@ -19,4 +19,23 @@ print("            BIENVENIDO AL JUEGO DEL AHORCADO")
 print("/"*60)
 print("la palabra tiene", len(palabra_secreta), "letras")
 #CICLO REPETITIVO PRINCIPAL
-while intentos > 0 and "_" in palabra_escondida:pass 
+while intentos > 0 and "_" in palabra_escondida:
+    print("palabra:",",".join(palabra_escondida))
+    print("intentos restantes", intentos)
+    print("letras usadas",",".join(letras_usadas))
+    #INPUT
+    letra = input ("ingresa una letra: ").lower().strip()
+    #ESTRUCTURAS CONDICIONALES/VALIDACION DE LA LETRA INGRESADA
+    if len(letra) !=1:
+        print("solo debes ingresar solo una letra")    
+        continue
+    elif not letra.isalpha():
+        print("letra unvalida, intentelo de nuevo")
+        continue
+    elif letra in letras_usadas:
+        print ("ya usasre la letra"+ letra+"intenta con otra ")
+        continue
+    #SI PASA LA VALIDACION LA LETRA SE GUARDA COMO USADA
+    letras_usadas.append(letra)
+    #LA LETRA ESTA EN LA PALABRA 
+    
