@@ -38,4 +38,14 @@ while intentos > 0 and "_" in palabra_escondida:
     #SI PASA LA VALIDACION LA LETRA SE GUARDA COMO USADA
     letras_usadas.append(letra)
     #LA LETRA ESTA EN LA PALABRA 
-    
+    if letra in palabra_secreta:
+        print("¡Bien! La letra '" + letra + "' esta en la palabra.")
+
+        # [8] CICLO REPETITIVO (for): recorre cada posicion
+        # y descubre la letra donde aparezca
+        for i in range(len(palabra_secreta)):
+            if palabra_secreta[i] == letra:
+                palabra_escondida[i] = letra
+    else:
+        intentos = intentos - 1      # se resta una vida
+        print("La letra '" + letra + "' NO esta en la palabra.")
